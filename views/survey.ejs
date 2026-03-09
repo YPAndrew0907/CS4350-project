@@ -1,0 +1,215 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: condition === "good" ? "theme-good" : "theme-bad",
+  pageKind: "survey",
+  pageName: question.id,
+  questionId: question.id,
+  condition,
+  badResponseMode
+}) %>
+
+<%
+  const existingValue = questionModel.existingValue;
+  const existingValues = questionModel.existingValues;
+  const existingCode = questionModel.existingCode;
+%>
+
+<main class="survey-shell <%= condition === 'good' ? 'survey-shell-good' : 'survey-shell-bad' %>">
+  <div class="survey-progress <%= condition === 'good' ? 'survey-progress-good' : 'survey-progress-bad' %>">
+    Question <%= progress.current %> of <%= progress.total %>
+  </div>
+
+  <section class="<%= condition === 'good' ? 'survey-card survey-card-good' : 'survey-card survey-card-bad' %>">
+    <form action="/survey/<%= question.id %>" method="post" class="survey-form" data-survey-form>
+      <input type="hidden" name="condition" value="<%= condition %>" />
+      <input type="hidden" name="field_metrics_json" value="" data-field-metrics-json />
+
+      <fieldset class="survey-fieldset">
+        <legend class="<%= condition === 'good' ? 'question-title question-title-good' : 'question-title question-title-bad' %>">
+          <%= question.prompt %>
+        </legend>
+
+        <% if (question.hint) { %>
+          <p class="<%= condition === 'good' ? 'question-hint question-hint-good' : 'question-hint question-hint-bad' %>">
+            <%= question.hint %>
+          </p>
+        <% } %>
+
+        <% if (question.type === "single_choice" && !(condition === "bad" && badResponseMode === "typed-code")) { %>
+          <div class="<%= condition === 'good' ? 'option-list option-list-good' : 'option-list option-list-bad' %>">
+            <% question.options.forEach((option, optionIndex) => { %>
+              <% const optionId = `${question.id}-option-${optionIndex}`; %>
+              <% const checked = existingValue === option; %>
+
+              <% if (condition === "good") { %>
+                <label
+                  class="option-card <%= checked ? 'is-selected' : '' %>"
+                  data-track-element
+                  data-element-id="<%= optionId %>"
+                  data-element-type="option-card"
+                  data-interaction-role="answer"
+                >
+                  <input
+                    type="radio"
+                    name="choice"
+                    value="<%= option %>"
+                    class="radio-good"
+                    <%= checked ? "checked" : "" %>
+                  />
+                  <span class="option-label"><%= option %></span>
+                </label>
+              <% } else { %>
+                <div
+                  class="bad-option-row js-near-miss-zone"
+                  data-track-element
+                  data-element-id="<%= optionId %>-row"
+                  data-element-type="option-row"
+                  data-interaction-role="miss-zone"
+                >
+                  <input
+                    id="<%= optionId %>"
+                    type="radio"
+                    name="choice"
+                    value="<%= option %>"
+                    class="radio-bad"
+                    aria-labelledby="<%= optionId %>-label"
+                    data-track-element
+                    data-element-id="<%= optionId %>"
+                    data-element-type="radio"
+                    data-interaction-role="answer"
+                    <%= checked ? "checked" : "" %>
+                  />
+                  <span id="<%= optionId %>-label" class="option-label-bad"><%= option %></span>
+                </div>
+              <% } %>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <% if (question.type === "single_choice" && condition === "bad" && badResponseMode === "typed-code") { %>
+          <div class="typed-code-list">
+            <% question.options.forEach((option, optionIndex) => { %>
+              <% const code = String.fromCharCode(65 + optionIndex); %>
+              <div class="typed-code-row">
+                <span class="typed-code-prefix"><%= code %>.</span>
+                <span><%= option %></span>
+              </div>
+            <% }) %>
+          </div>
+          <label class="typed-code-answer">
+            <span class="typed-code-label">Answer code</span>
+            <input
+              type="text"
+              name="typed_code"
+              value="<%= existingCode %>"
+              maxlength="2"
+              class="typed-code-input"
+              autocomplete="off"
+              data-track-element
+              data-element-id="<%= question.id %>-typed-code"
+              data-element-type="text-input"
+              data-interaction-role="answer"
+            />
+          </label>
+        <% } %>
+
+        <% if (question.type === "open_text") { %>
+          <label class="text-field-block">
+            <span class="<%= condition === 'good' ? 'text-field-label text-field-label-good' : 'text-field-label text-field-label-bad' %>">
+              Your response
+            </span>
+            <textarea
+              name="answer_text"
+              rows="<%= condition === 'good' ? 6 : 5 %>"
+              class="<%= condition === 'good' ? 'text-area text-area-good' : 'text-area text-area-bad' %>"
+              data-open-text-field
+              data-field-key="answer_text"
+              data-track-element
+              data-element-id="<%= question.id %>-answer-text"
+              data-element-type="textarea"
+              data-interaction-role="answer"
+            ><%= existingValue %></textarea>
+          </label>
+        <% } %>
+
+        <% if (question.type === "dual_open_text") { %>
+          <div class="dual-text-fields">
+            <label class="text-field-block">
+              <span class="<%= condition === 'good' ? 'text-field-label text-field-label-good' : 'text-field-label text-field-label-bad' %>">
+                Biggest benefit
+              </span>
+              <textarea
+                name="biggest_benefit"
+                rows="<%= condition === 'good' ? 4 : 4 %>"
+                class="<%= condition === 'good' ? 'text-area text-area-good text-area-short' : 'text-area text-area-bad text-area-short-bad' %>"
+                data-open-text-field
+                data-field-key="biggest_benefit"
+                data-track-element
+                data-element-id="<%= question.id %>-benefit"
+                data-element-type="textarea"
+                data-interaction-role="answer"
+              ><%= existingValues.biggest_benefit || "" %></textarea>
+            </label>
+
+            <label class="text-field-block">
+              <span class="<%= condition === 'good' ? 'text-field-label text-field-label-good' : 'text-field-label text-field-label-bad' %>">
+                Biggest drawback
+              </span>
+              <textarea
+                name="biggest_drawback"
+                rows="<%= condition === 'good' ? 4 : 4 %>"
+                class="<%= condition === 'good' ? 'text-area text-area-good text-area-short' : 'text-area text-area-bad text-area-short-bad' %>"
+                data-open-text-field
+                data-field-key="biggest_drawback"
+                data-track-element
+                data-element-id="<%= question.id %>-drawback"
+                data-element-type="textarea"
+                data-interaction-role="answer"
+              ><%= existingValues.biggest_drawback || "" %></textarea>
+            </label>
+          </div>
+        <% } %>
+
+        <div class="<%= condition === 'good' ? 'error-line error-line-good' : 'error-line error-line-bad' %>" data-error-line aria-live="polite">
+          <%= errorMessage %>
+        </div>
+      </fieldset>
+
+      <div class="<%= condition === 'good' ? 'survey-nav survey-nav-good' : 'survey-nav survey-nav-bad' %>">
+        <% if (previousQuestionId) { %>
+          <button
+            type="submit"
+            name="navigation"
+            value="back"
+            class="<%= condition === 'good' ? 'back-link back-link-good' : 'back-link back-link-bad' %>"
+            data-track-element
+            data-element-id="<%= question.id %>-back"
+            data-element-type="button"
+            data-interaction-role="navigation"
+          >
+            Back
+          </button>
+        <% } else { %>
+          <span class="nav-spacer"></span>
+        <% } %>
+
+        <button
+          type="submit"
+          name="navigation"
+          value="next"
+          class="<%= condition === 'good' ? 'button-next button-next-good' : 'button-next button-next-bad' %>"
+          data-track-element
+          data-element-id="<%= question.id %>-next"
+          data-element-type="button"
+          data-interaction-role="navigation"
+        >
+          Next
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/foot", {
+  scripts: ["/public/js/logger.js", "/public/js/survey.js"]
+}) %>

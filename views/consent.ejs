@@ -1,0 +1,63 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: "theme-neutral",
+  pageKind: "consent",
+  pageName: "consent"
+}) %>
+
+<noscript>
+  <meta http-equiv="refresh" content="0;url=/unsupported" />
+</noscript>
+
+<main class="shell shell-neutral">
+  <section class="neutral-card neutral-card-wide">
+    <p class="eyebrow">Research Survey</p>
+    <h1 class="neutral-title">AI Tool Usage Survey Among NEU Students</h1>
+    <div class="neutral-copy">
+      <p>
+        This is a short research survey about AI tool usage and survey behavior. If you choose to
+        participate, the site will record your survey responses and first-party interaction data,
+        including timing, clicks, scrolling, focus changes, validation attempts, typing activity
+        counts, browser or device metadata, and page performance metrics.
+      </p>
+      <p>
+        Some details of the exact purpose cannot be fully explained until the end so behavior is not
+        biased. Participation is voluntary, and you may stop at any time by closing the page.
+      </p>
+      <p>
+        Please complete the survey on a laptop or desktop in one sitting using a browser window that
+        is at least 1024 by 700 pixels.
+      </p>
+    </div>
+
+    <form action="/consent" method="post" class="stack-lg" id="consent-form">
+      <input type="hidden" name="viewport_width" id="viewport-width" />
+      <input type="hidden" name="viewport_height" id="viewport-height" />
+      <input type="hidden" name="language" id="browser-language" />
+      <input type="hidden" name="timezone" id="browser-timezone" />
+
+      <label class="consent-check">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>
+          I am at least 18 years old, I understand the information above, and I agree to
+          participate in this study.
+        </span>
+      </label>
+
+      <p class="inline-warning" id="device-warning" aria-live="polite"></p>
+
+      <div class="button-row">
+        <button type="submit" class="button button-primary" name="decision" value="begin" id="begin-button">
+          Begin
+        </button>
+        <button type="submit" class="button button-secondary" name="decision" value="decline">
+          Decline
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/foot", {
+  scripts: ["/public/js/consent.js"]
+}) %>

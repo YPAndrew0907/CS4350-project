@@ -1,0 +1,24 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: "theme-neutral",
+  pageKind: "unsupported",
+  pageName: "unsupported"
+}) %>
+
+<main class="shell shell-neutral">
+  <section class="neutral-card neutral-card-narrow">
+    <p class="eyebrow">Survey Access</p>
+    <h1 class="neutral-title">Please use a desktop or laptop</h1>
+    <div class="neutral-copy">
+      <p>
+        This survey must be completed in a browser window that is at least 1024 by 700 pixels.
+      </p>
+      <p>Please switch to a laptop or desktop, maximize the window, and try again.</p>
+    </div>
+    <div class="button-row">
+      <a href="/" class="button button-primary">Return to Start</a>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/foot", { scripts: [] }) %>

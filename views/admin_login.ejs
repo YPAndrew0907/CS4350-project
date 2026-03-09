@@ -1,0 +1,22 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: "theme-admin",
+  pageKind: "admin-login",
+  pageName: "admin-login"
+}) %>
+
+<main class="shell shell-admin">
+  <section class="admin-card admin-card-login">
+    <h1 class="admin-title">Admin Login</h1>
+    <form action="/admin/login" method="post" class="stack-md">
+      <label class="text-field-block">
+        <span class="text-field-label text-field-label-good">Password</span>
+        <input type="password" name="password" class="admin-input" />
+      </label>
+      <div class="error-line error-line-good"><%= errorMessage %></div>
+      <button type="submit" class="button button-primary">Sign In</button>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/foot", { scripts: [] }) %>

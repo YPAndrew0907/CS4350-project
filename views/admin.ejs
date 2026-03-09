@@ -1,0 +1,75 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: "theme-admin",
+  pageKind: "admin-dashboard",
+  pageName: "admin-dashboard"
+}) %>
+
+<main class="shell shell-admin">
+  <section class="admin-card">
+    <div class="admin-header">
+      <div>
+        <p class="eyebrow">Admin Dashboard</p>
+        <h1 class="admin-title">Study overview</h1>
+      </div>
+      <div class="admin-actions">
+        <a href="/admin/export/participants.csv" class="button button-primary">Export participants.csv</a>
+        <a href="/admin/export/events.jsonl" class="button button-secondary">Export events.jsonl</a>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <article class="summary-card">
+        <p class="summary-label">Consented</p>
+        <p class="summary-value"><%= summary.consentedCount %></p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Completed</p>
+        <p class="summary-value"><%= summary.completedCount %></p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Withdrawn</p>
+        <p class="summary-value"><%= summary.withdrawnCount %></p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Good UI</p>
+        <p class="summary-value"><%= summary.countsPerCondition.good || 0 %></p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Bad UI</p>
+        <p class="summary-value"><%= summary.countsPerCondition.bad || 0 %></p>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Condition</th>
+            <th>Completed</th>
+            <th>Withdrawn</th>
+            <th>Active Time (ms)</th>
+            <th>Total Clicks</th>
+            <th>Near Misses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% participants.forEach((participantRow) => { %>
+            <tr>
+              <td><%= participantRow.participant_id %></td>
+              <td><%= participantRow.condition %></td>
+              <td><%= participantRow.completed_at ? "Yes" : "No" %></td>
+              <td><%= participantRow.withdrawn ? "Yes" : "No" %></td>
+              <td><%= participantRow.active_time_ms ?? "" %></td>
+              <td><%= participantRow.total_clicks ?? "" %></td>
+              <td><%= participantRow.near_miss_clicks ?? "" %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/foot", { scripts: [] }) %>

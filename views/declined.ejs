@@ -1,0 +1,22 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: "theme-neutral",
+  pageKind: "declined",
+  pageName: "declined"
+}) %>
+
+<main class="shell shell-neutral">
+  <section class="neutral-card neutral-card-narrow">
+    <p class="eyebrow">Participation Declined</p>
+    <h1 class="neutral-title">No data was collected</h1>
+    <div class="neutral-copy">
+      <p>You chose not to participate in this study.</p>
+      <p>If you change your mind later, you can return to the consent page and begin again.</p>
+    </div>
+    <div class="button-row">
+      <a href="/" class="button button-primary">Back to Consent</a>
+    </div>
+  </section>
+</main>
+
+<%- include("partials/foot", { scripts: [] }) %>

@@ -1,0 +1,7 @@
+    <% if (typeof scripts !== "undefined" && scripts.length > 0) { %>
+      <% scripts.forEach((scriptPath) => { %>
+        <script src="<%= scriptPath %>" defer></script>
+      <% }) %>
+    <% } %>
+  </body>
+</html>

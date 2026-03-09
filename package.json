@@ -1,0 +1,21 @@
+{
+  "name": "neu-ai-tool-usage-survey",
+  "version": "1.0.0",
+  "description": "A full-stack A/B research survey about how UI design affects survey behavior.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

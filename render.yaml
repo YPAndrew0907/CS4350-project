@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: neu-ai-tool-usage-survey
+    runtime: node
+    plan: starter
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: survey-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BAD_RESPONSE_MODE
+        value: tiny-radio
+      - key: DB_FILE
+        value: /var/data/study.sqlite
+      - key: COOKIE_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

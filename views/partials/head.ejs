@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/public/css/styles.css" />
+  </head>
+  <body
+    class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>"
+    data-page-name="<%= typeof pageName !== 'undefined' ? pageName : '' %>"
+    data-page-kind="<%= typeof pageKind !== 'undefined' ? pageKind : '' %>"
+    data-question-id="<%= typeof questionId !== 'undefined' ? questionId : '' %>"
+    data-condition="<%= typeof condition !== 'undefined' ? condition : '' %>"
+    data-bad-response-mode="<%= typeof badResponseMode !== 'undefined' ? badResponseMode : '' %>"
+  >

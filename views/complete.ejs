@@ -1,0 +1,71 @@
+<%- include("partials/head", {
+  pageTitle,
+  bodyClass: "theme-neutral",
+  pageKind: "complete",
+  pageName: "complete",
+  condition: participant.condition
+}) %>
+
+<main class="shell shell-neutral">
+  <section class="neutral-card neutral-card-wide">
+    <% if (!participant.debrief_decision) { %>
+      <p class="eyebrow">Debrief</p>
+      <h1 class="neutral-title">Thank you for completing the survey</h1>
+      <div class="neutral-copy">
+        <p>
+          You were randomly assigned to one of two visually different survey interfaces. The real
+          purpose of the study is to examine how user interface design affects survey behavior.
+        </p>
+        <p>
+          The study recorded survey responses, timing, click activity, answer changes, validation
+          attempts, tab visibility changes, and browser performance metrics. No third-party
+          analytics were used.
+        </p>
+        <p>
+          You may now decide whether the research team may use your data in the study dataset.
+        </p>
+      </div>
+
+      <form action="/debrief" method="post" class="button-row" data-debrief-form>
+        <button
+          type="submit"
+          name="debrief_decision"
+          value="keep"
+          class="button button-primary"
+          data-track-element
+          data-element-id="debrief-keep"
+          data-element-type="button"
+          data-interaction-role="decision"
+        >
+          Use my data
+        </button>
+        <button
+          type="submit"
+          name="debrief_decision"
+          value="withdraw"
+          class="button button-secondary"
+          data-track-element
+          data-element-id="debrief-withdraw"
+          data-element-type="button"
+          data-interaction-role="decision"
+        >
+          Do not use my data
+        </button>
+      </form>
+    <% } else { %>
+      <p class="eyebrow">Decision Recorded</p>
+      <h1 class="neutral-title">Your response has been saved</h1>
+      <div class="neutral-copy">
+        <% if (participant.debrief_decision === "withdraw") { %>
+          <p>Your data has been marked as withdrawn and will be excluded from participant exports.</p>
+        <% } else { %>
+          <p>Your data has been retained for the study. Thank you for participating.</p>
+        <% } %>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include("partials/foot", {
+  scripts: ["/public/js/logger.js", "/public/js/survey.js"]
+}) %>
